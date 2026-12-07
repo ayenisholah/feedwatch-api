@@ -23,4 +23,4 @@ ARG COMMIT_SHA=unknown
 LABEL org.opencontainers.image.revision=$COMMIT_SHA
 COPY --from=build /app /app
 USER nonroot
-ENTRYPOINT ["/app"]
+ENTRYPOINT ["/app-missing"]
