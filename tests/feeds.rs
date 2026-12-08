@@ -11,7 +11,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use axum::http::StatusCode;
-use common::{FakeStore, app, csv, get, influx, seed, unix_now};
+use common::{COMMIT, FakeStore, app, csv, get, influx, seed, unix_now};
 use feedwatch_api::influx::{HttpInflux, InfluxConfig, InfluxError};
 use feedwatch_api::routes::{AppState, router};
 use serde_json::json;
@@ -325,7 +325,7 @@ async fn fr_fw_6_serves_seeded_points_from_real_influxdb() {
     let (status, body) = get(app.clone(), "/api/health").await;
     assert_eq!(
         body,
-        json!({"status": "ok", "influx": "ok", "lastPollAt": now}),
+        json!({"status": "ok", "influx": "ok", "lastPollAt": now, "commit": COMMIT}),
         "{status}"
     );
 
