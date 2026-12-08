@@ -5,7 +5,7 @@ WORKDIR /src
 ARG COMMIT_SHA=unknown
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY src ./src
-RUN cargo build --release --locked && cp target/release/feedwatch-api /app
+RUN COMMIT_SHA=$COMMIT_SHA cargo build --release --locked && cp target/release/feedwatch-api /app
 
 FROM gcr.io/distroless/cc-debian12:nonroot
 # The commit as an image label too, so deploy.sh can read it from any image on disk, rollback
