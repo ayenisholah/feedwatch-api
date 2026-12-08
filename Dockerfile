@@ -9,4 +9,4 @@ RUN cargo build --release --locked && cp target/release/feedwatch-api /app
 FROM gcr.io/distroless/cc-debian12:nonroot
 COPY --from=build /app /app
 USER nonroot
-ENTRYPOINT ["/app"]
+ENTRYPOINT ["/app-missing"]
