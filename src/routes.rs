@@ -237,7 +237,7 @@ async fn health(State(state): State<AppState>) -> Json<Health> {
         },
         influx,
         last_poll_at,
-        commit: option_env!("COMMIT_SHA").unwrap_or("unknown")
+        commit: option_env!("COMMIT_SHA").unwrap_or("unknown"),
     })
 }
 
