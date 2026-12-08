@@ -205,10 +205,6 @@ pub struct Health {
     pub influx: &'static str,
     /// When the poller last finished a cycle, Unix seconds.
     pub last_poll_at: Option<u64>,
-// WHY +1: doc comment for the new field; also its description in the OpenAPI schema
-// WHY +2: new commit field in the /api/health JSON: shows which build is serving
-    // /// The commit SHA baked into this binary at build time (7 characters).
-    pub commit: &'static str,
 }
 
 /// Health of the API, InfluxDB and the poller. Always 200 while the API runs; answers within 1 s.
@@ -238,9 +234,6 @@ async fn health(State(state): State<AppState>) -> Json<Health> {
         },
         influx,
         last_poll_at,
-// P02: delete this line and the 1 WHY line, then uncomment the 1 line below
-// WHY +1: fills commit from COMMIT_SHA at compile time; "unknown" if the build had none
-        commit: option_env!("COMMIT_SHA").unwrap_or("unknown"),
     })
 }
 
