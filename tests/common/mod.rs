@@ -30,7 +30,7 @@ pub const NOW: u64 = 1_794_960_300;
 pub const COMMIT: &str = match option_env!("COMMIT_SHA") {
     Some(commit) => commit,
     None => "unknown"
-}
+};
 type Answer = Result<String, InfluxError>;
 
 /// Answers each query with the first rule whose needle the Flux contains. CSV answers are parsed
