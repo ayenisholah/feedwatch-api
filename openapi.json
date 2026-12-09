@@ -542,8 +542,8 @@
             "minimum": 0
           },
           "commit": {
-              "type": "string",
-              "description": "The commit SHA baked into the binary at build time (7 characters)"
+            "type": "string",
+            "description": "The commit SHA baked into the binary at build time (7 characters)"
           }
         }
       },
