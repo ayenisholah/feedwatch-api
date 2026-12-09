@@ -29,7 +29,7 @@ pub const NOW: u64 = 1_794_960_300;
 
 pub const COMMIT: &str = match option_env!("COMMIT_SHA") {
     Some(commit) => commit,
-    None => "unknown"
+    None => "unknown",
 };
 type Answer = Result<String, InfluxError>;
 
