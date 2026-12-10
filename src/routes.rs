@@ -205,8 +205,6 @@ pub struct Health {
     pub influx: &'static str,
     /// When the poller last finished a cycle, Unix seconds.
     pub last_poll_at: Option<u64>,
-    /// The commit SHA baked into the binary at build time (7 characters)
-    pub commit: &'static str,
 }
 
 /// Health of the API, InfluxDB and the poller. Always 200 while the API runs; answers within 1 s.
@@ -236,7 +234,6 @@ async fn health(State(state): State<AppState>) -> Json<Health> {
         },
         influx,
         last_poll_at,
-        commit: option_env!("COMMIT_SHA").unwrap_or("unknown"),
     })
 }
 
