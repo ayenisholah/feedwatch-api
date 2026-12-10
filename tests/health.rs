@@ -8,7 +8,7 @@ mod common;
 use std::time::{Duration, Instant};
 
 use axum::http::StatusCode;
-use common::{FakeStore, NOW, app, csv, get};
+use common::{COMMIT, FakeStore, NOW, app, csv, get};
 use feedwatch_api::influx::InfluxError;
 use serde_json::json;
 
@@ -24,7 +24,7 @@ async fn nfr_2_health_is_ok_with_a_recent_poll() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(
         body,
-        json!({"status": "ok", "influx": "ok", "lastPollAt": NOW - 60})
+        json!({"status": "ok", "influx": "ok", "lastPollAt": NOW - 60, "commit": COMMIT})
     );
 }
 
@@ -39,7 +39,7 @@ async fn nfr_2_health_is_degraded_when_the_poller_stops() {
     let (_, body) = get(app(FakeStore::new()), "/api/health").await;
     assert_eq!(
         body,
-        json!({"status": "degraded", "influx": "ok", "lastPollAt": null})
+        json!({"status": "degraded", "influx": "ok", "lastPollAt": null, "commit": COMMIT})
     );
 }
 
@@ -50,7 +50,7 @@ async fn nfr_2_health_reports_influx_down_on_error() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(
         body,
-        json!({"status": "degraded", "influx": "down", "lastPollAt": null})
+        json!({"status": "degraded", "influx": "down", "lastPollAt": null, "commit": COMMIT})
     );
 }
 
