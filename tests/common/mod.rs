@@ -26,7 +26,7 @@ pub const ORIGIN: &str = "https://feedwatch.example";
 pub const NOW: u64 = 1_794_960_300;
 
 /// The commit `/api/health` reports: `COMMIT_SHA` at compile time as in `routes::health`
-pub const COMMIT: &str = match option_env("COMMIT_SHA") {
+pub const COMMIT: &str = match option_env!("COMMIT_SHA") {
     Some(commit) => commit,
     None => "unknown",
 };
