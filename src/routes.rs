@@ -205,7 +205,7 @@ pub struct Health {
     pub influx: &'static str,
     /// When the poller last finished a cycle, Unix seconds.
     pub last_poll_at: Option<u64>,
-    /// The commit SHA baked into the binary at build time (7 characters)
+    /// The commit SHA baked into this binary at build time (7 characters).
     pub commit: &'static str,
 }
 

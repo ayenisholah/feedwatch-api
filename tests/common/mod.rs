@@ -25,13 +25,13 @@ pub const ORIGIN: &str = "https://feedwatch.example";
 /// Now, for every fake-store test: 2026-11-18T00:05:00Z.
 pub const NOW: u64 = 1_794_960_300;
 
-type Answer = Result<String, InfluxError>;
-
-/// The commit `/api/health` reportss: `COMMIT_SHA` at compile time, as in `routes::health`
+/// The commit `/api/health` reports: `COMMIT_SHA` at compile time, as in `routes::health`.
 pub const COMMIT: &str = match option_env!("COMMIT_SHA") {
     Some(commit) => commit,
     None => "unknown",
 };
+
+type Answer = Result<String, InfluxError>;
 
 /// Answers each query with the first rule whose needle the Flux contains. CSV answers are parsed
 /// with the real parser, so fixtures look like what InfluxDB sends.

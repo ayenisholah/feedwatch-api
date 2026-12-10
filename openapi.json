@@ -543,7 +543,7 @@
           },
           "commit": {
             "type": "string",
-            "description": "The commit SHA baked into the binary at build time (7 characters)"
+            "description": "The commit SHA baked into this binary at build time (7 characters)."
           }
         }
       },
