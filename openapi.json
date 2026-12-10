@@ -520,7 +520,8 @@
         "description": "Body of `GET /api/health`.",
         "required": [
           "status",
-          "influx"
+          "influx",
+          "commit"
         ],
         "properties": {
           "status": {
@@ -539,6 +540,10 @@
             "format": "int64",
             "description": "When the poller last finished a cycle, Unix seconds.",
             "minimum": 0
+          },
+          "commit": {
+            "type": "string",
+            "description": "The commit SHA baked into the binary at buiild time (7 characters)"
           }
         }
       },
